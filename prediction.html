@@ -220,28 +220,43 @@
     ];
     function selectedStation(){ return STATIONS.find(s=>s.id===selectedStationId) || STATIONS[0]; }
 
+        // ============================================================
+    // ARIMA PREDICTION FETCH
     // ============================================================
-    // DEMO FORECAST GENERATOR — replace with GET /api/prediction?station=S1
-    // ============================================================
-    function getData(stationId, h){
-      const st = STATIONS.find(s=>s.id===stationId) || STATIONS[0];
-      // Force base to be a number (fallback to 2.0 if it's undefined)
-      const base = parseFloat(st.base) || 2.0; 
-      
-      const hist=[]; 
-      for(let i=-12;i<=0;i++) {
-        hist.push({t:i, v: +(base + 0.09*i).toFixed(2)});
-      }
-      
-      const pred=[];
-      for(let i=1;i<=h;i++){
-        let v = i<=10 ? base + 1.1*Math.sin(i/10*Math.PI/2) : base + 1.1 - 0.12*(i-10);
-        // Ensure v is a valid number before saving
-        if (isNaN(v) || v === null) v = base; 
+    async function getData(stationId, h) {
+      try {
+        // 1. Call the Python API (Make sure the URL matches your friend's server)
+        const response = await fetch(`http://127.0.0.1:5000/api/predict/${stationId}?hours=${h}`);
         
-        pred.push({ t:i, v:+v.toFixed(2), err:+(0.05 + 0.02*i).toFixed(2) });
+        // Check if the server sent an error
+        if (!response.ok) throw new Error("Backend API offline");
+        
+        // 2. Convert the response to JSON
+        const data = await response.json();
+        
+        // 3. Return the data in the format Chart.js expects
+        return { 
+          hist: data.hist, 
+          pred: data.pred 
+        };
+
+      } catch (error) {
+        // 4. FALLBACK: If the Python server is off, use the fake math so the UI doesn't break
+        console.warn("Backend offline. Using simulated data.");
+        
+        const st = STATIONS.find(s=>s.id===stationId) || STATIONS[0];
+        const base = parseFloat(st.base) || 2.0; 
+        
+        const hist=[]; 
+        for(let i=-12;i<=0;i++) hist.push({t:i, v: +(base + 0.09*i).toFixed(2)});
+        
+        const pred=[];
+        for(let i=1;i<=h;i++){
+          let v = i<=10 ? base + 1.1*Math.sin(i/10*Math.PI/2) : base + 1.1 - 0.12*(i-10);
+          pred.push({ t:i, v:+v.toFixed(2), err:+(0.05 + 0.02*i).toFixed(2) });
+        }
+        return { hist, pred };
       }
-      return { hist, pred };
     }
 
     function clock(t){
@@ -272,14 +287,14 @@
         async function render() {
       // 1. SHOW THE AI LOADER
       document.getElementById('ai-loader').classList.remove('hidden');
-
+      
       const st = selectedStation();
       const WARN = st.warn, DANGER = st.danger;
       
       // Note: If you are using the async fetch API we discussed earlier, you would use:
       // const d = await getData(st.id, horizon);
-      // Since your current getData is synchronous, this is fine:
-      const d = getData(st.id, horizon), p = d.pred;
+      const d = await getData(st.id, horizon); 
+      const p = d.pred;
 
       document.getElementById('station-label').textContent = T(st.i18nKey);
 

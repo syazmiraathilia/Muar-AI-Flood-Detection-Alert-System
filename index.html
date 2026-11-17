@@ -327,7 +327,7 @@
 
     // 4. THE TOGGLE BUTTON LOGIC
     let isDemoActive = false;
-    async function triggerDemoAlert() {
+      async function triggerDemoAlert() {
       const btn = document.getElementById('btn-demo');
       
       if (!isDemoActive) {
@@ -341,6 +341,7 @@
         liveData = await fetchStations(); 
         renderAll(); 
         
+        // Force the alert to show regardless of the state check
         const st = selectedStation();
         showAlert(st, 'danger', 3.50);
       } else {
@@ -531,7 +532,7 @@
     // ============================================================
     let alertCurrentlyVisible = false; // prevents double-triggering while looking at it
 
-    function checkAlert(st, level, stat) {
+      function checkAlert(st, level, stat) {
       // If water is normal, hide if open, and reset flag
       if (stat === 'normal') { 
         if (alertCurrentlyVisible) closeAlert();
@@ -577,7 +578,9 @@
         icon.style.filter = 'drop-shadow(0 0 10px rgba(245,158,11,0.8))';
       }
 
-      $('alert-overlay').classList.remove('hidden');
+      const overlay = $('alert-overlay');
+      overlay.classList.remove('hidden');
+      overlay.style.display = 'flex'; // <--- This forces it to show
       alertCurrentlyVisible = true;
     }
 
@@ -653,16 +656,17 @@
     }
     function toggleTheme(){ setTheme(document.documentElement.classList.contains('dark')?'light':'dark'); }
 
-        function closeAlert() { 
+      function closeAlert() { 
       const overlay = document.getElementById('alert-overlay');
       if (overlay) {
         overlay.classList.add('hidden'); 
-        overlay.style.display = 'none'; // Force it to hide
+        overlay.style.display = ''; // <--- Clear the inline style instead 
       }
       alertCurrentlyVisible = false;
     }
 
     function goShelter() { 
+    
       closeAlert(); 
       document.getElementById('map-shelter').scrollIntoView({behavior: 'smooth', block: 'center'}); 
     }
