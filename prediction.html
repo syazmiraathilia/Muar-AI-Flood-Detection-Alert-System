@@ -60,7 +60,7 @@
     </div>
 
     <!-- KPI CARDS -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 md:gap-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
       <div class="bg-card dark:bg-card-dark rounded-xl shadow-md p-5">
         <p class="text-sm text-gray-500 dark:text-gray-400" data-i18n="k_peak">Predicted peak</p>
         <p class="text-4xl font-bold mt-1" id="k-peak">–</p>
@@ -81,16 +81,6 @@
         <p class="text-4xl font-bold mt-1 text-green-600 dark:text-green-400">1/1</p>
         <p class="text-sm text-gray-500 dark:text-gray-400 mt-1" data-i18n="k_quality_sub">Sensor online · updated 2 min ago</p>
       </div>
-      <div class="bg-card dark:bg-card-dark rounded-xl shadow-md p-5 border-l-4 border-brand">
-        <p class="text-sm text-gray-500 dark:text-gray-400">AI Confidence</p>
-        <div class="flex items-baseline gap-2 mt-1">
-          <p class="text-4xl font-bold text-brand" id="k-ai-score">94%</p>
-        </div>
-        <div class="w-full bg-gray-200 dark:bg-white/10 h-2 rounded-full mt-2">
-          <div id="k-ai-bar" class="bg-brand h-2 rounded-full transition-all duration-1000" style="width: 94%"></div>
-        </div>
-        <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-2">Based on sensor variance</p>
-      </div>
     </div>
 
     <!-- AI INSIGHT -->
@@ -108,7 +98,7 @@
     <div class="relative overflow-hidden bg-card dark:bg-card-dark rounded-xl shadow-md p-4 md:p-6">
       <h3 class="text-lg font-semibold text-accent dark:text-accent-dark mb-1" data-i18n="chart_title">Forecast</h3>
       <p class="text-xs text-gray-500 dark:text-gray-400 mb-4" data-i18n="chart_note">Solid line = measured. Dashed line = predicted. Shaded area = likely range.</p>
-      
+
       <!-- The AI Loader -->
       <div id="ai-loader" class="hidden absolute inset-0 bg-card/80 dark:bg-card-dark/80 z-10 flex flex-col items-center justify-center backdrop-blur-sm">
         <div class="relative w-16 h-16">
@@ -160,10 +150,11 @@
            disclaimer:'Predictions are estimates based on current water level and rainfall trends. Actual conditions may differ. Always follow official warnings.',
            normal:'Normal', warning:'Warning', danger:'Danger', none:'Not expected', none_sub:'No danger level in this period',
            in:'in about', already:'Exceeded', already_sub:'Act now', eta:'Expected around', below:'Stays below warning level',
-           sensor_1:'Station 1', sensor_2:'Station 2', sensor_3:'Station 3', ai_status_rising_danger: 'The neural network detects a rapidly rising trend. Water is expected to breach the danger level in approximately <b>{hours} hours</b> (at {time}). Immediate preparation is advised.',
-          ai_status_rising_safe: 'The neural network detects a rising trend, but the water is expected to peak at <b>{peak}m</b> around {time}, remaining below the danger threshold.',
-          ai_status_falling: 'The neural network detects a falling trend. The water level is decreasing and the risk of flooding is currently low.',
-          ai_status_stable: 'Water levels are stable. No significant rise is predicted within the next {horizon} hours.'},
+           sensor_1:'Station 1', sensor_2:'Station 2', sensor_3:'Station 3',
+           ai_status_rising_danger: 'The neural network detects a rapidly rising trend. Water is expected to breach the danger level in approximately <b>{hours} hours</b> (at {time}). Immediate preparation is advised.',
+           ai_status_rising_safe: 'The neural network detects a rising trend, but the water is expected to peak at <b>{peak}m</b> around {time}, remaining below the danger threshold.',
+           ai_status_falling: 'The neural network detects a falling trend. The water level is decreasing and the risk of flooding is currently low.',
+           ai_status_stable: 'Water levels are stable. No significant rise is predicted within the next {horizon} hours.' },
       ms:{ title:'Sistem Ramalan & Amaran Banjir AI Muar', nav_home:'Utama', nav_pred:'Ramalan',
            page_title:'Ramalan Paras Air', station:'Sungai Muar · Stesen 1',
            k_peak:'Puncak dijangka', k_ttd:'Masa ke paras bahaya', k_time:'Puncak dijangka pada', k_time_sub:'Anggaran masa',
@@ -174,10 +165,11 @@
            disclaimer:'Ramalan ialah anggaran berdasarkan paras air dan trend hujan semasa. Keadaan sebenar mungkin berbeza. Sentiasa ikut amaran rasmi.',
            normal:'Normal', warning:'Amaran', danger:'Bahaya', none:'Tidak dijangka', none_sub:'Tiada paras bahaya dalam tempoh ini',
            in:'dalam lebih kurang', already:'Dilepasi', already_sub:'Bertindak sekarang', eta:'Dijangka sekitar', below:'Kekal di bawah paras amaran',
-           sensor_1:'Stesen 1', sensor_2:'Stesen 2', sensor_3:'Stesen 3', ai_status_rising_danger: 'Rangkaian neural mengesan trend meningkat pesat. Air dijangka melepasi paras bahaya dalam masa lebih kurang <b>{hours} jam</b> (pada {time}). Persediaan segera dinasihatkan.',
-        ai_status_rising_safe: 'Rangkaian neural mengesan trend meningkat, tetapi paras air dijangka memuncak pada <b>{peak}m</b> sekitar {time}, kekal di bawah paras bahaya.',
-        ai_status_falling: 'Rangkaian neural mengesan trend menurun. Paras air sedang menurun dan risiko banjir kini rendah.',
-        ai_status_stable: 'Paras air stabil. Tiada kenaikan ketara diramalkan dalam {horizon} jam akan datang.' },
+           sensor_1:'Stesen 1', sensor_2:'Stesen 2', sensor_3:'Stesen 3',
+           ai_status_rising_danger: 'Rangkaian neural mengesan trend meningkat pesat. Air dijangka melepasi paras bahaya dalam masa lebih kurang <b>{hours} jam</b> (pada {time}). Persediaan segera dinasihatkan.',
+           ai_status_rising_safe: 'Rangkaian neural mengesan trend meningkat, tetapi paras air dijangka memuncak pada <b>{peak}m</b> sekitar {time}, kekal di bawah paras bahaya.',
+           ai_status_falling: 'Rangkaian neural mengesan trend menurun. Paras air sedang menurun dan risiko banjir kini rendah.',
+           ai_status_stable: 'Paras air stabil. Tiada kenaikan ketara diramalkan dalam {horizon} jam akan datang.' },
       zh:{ title:'麻坡 AI 洪水预测与警报系统', nav_home:'首页', nav_pred:'预测',
            page_title:'水位预测', station:'麻坡河 · 1号站',
            k_peak:'预测峰值', k_ttd:'距离危险水位', k_time:'预计峰值时间', k_time_sub:'估计时间',
@@ -188,10 +180,11 @@
            disclaimer:'预测是根据当前水位和降雨趋势得出的估计，实际情况可能不同。请始终遵循官方警告。',
            normal:'正常', warning:'警告', danger:'危险', none:'预计不会', none_sub:'此期间不会达到危险水位',
            in:'大约', already:'已超过', already_sub:'请立即行动', eta:'预计约', below:'将保持在警告水位以下',
-           sensor_1:'1号站', sensor_2:'2号站', sensor_3:'3号站', ai_status_rising_danger: '神经网络检测到快速上升趋势。水位预计将在约 <b>{hours} 小时</b>内（{time}）突破危险水位。建议立即做好准备。',
-        ai_status_rising_safe: '神经网络检测到上升趋势，但水位预计将在 {time} 左右达到峰值 <b>{peak}m</b>，保持在危险阈值以下。',
-        ai_status_falling: '神经网络检测到下降趋势。水位正在下降，目前洪水风险较低。',
-        ai_status_stable: '水位稳定。预计未来 {horizon} 小时内不会有明显上升。' },
+           sensor_1:'1号站', sensor_2:'2号站', sensor_3:'3号站',
+           ai_status_rising_danger: '神经网络检测到快速上升趋势。水位预计将在约 <b>{hours} 小时</b>内（{time}）突破危险水位。建议立即做好准备。',
+           ai_status_rising_safe: '神经网络检测到上升趋势，但水位预计将在 {time} 左右达到峰值 <b>{peak}m</b>，保持在危险阈值以下。',
+           ai_status_falling: '神经网络检测到下降趋势。水位正在下降，目前洪水风险较低。',
+           ai_status_stable: '水位稳定。预计未来 {horizon} 小时内不会有明显上升。' },
       ta:{ title:'மூவார் AI வெள்ள முன்னறிவிப்பு மற்றும் எச்சரிக்கை அமைப்பு', nav_home:'முகப்பு', nav_pred:'முன்னறிவிப்பு',
            page_title:'நீர்மட்ட முன்னறிவிப்பு', station:'மூவார் ஆறு · நிலையம் 1',
            k_peak:'எதிர்பார்க்கப்படும் உச்சம்', k_ttd:'ஆபத்து நிலைக்கு', k_time:'உச்சம் எதிர்பார்க்கப்படும் நேரம்', k_time_sub:'மதிப்பிடப்பட்ட நேரம்',
@@ -202,10 +195,11 @@
            disclaimer:'முன்னறிவிப்புகள் தற்போதைய நீர்மட்டம் மற்றும் மழைப் போக்கை அடிப்படையாகக் கொண்ட மதிப்பீடுகள். உண்மை நிலை மாறுபடலாம். எப்போதும் அதிகாரப்பூர்வ எச்சரிக்கைகளைப் பின்பற்றவும்.',
            normal:'இயல்பு', warning:'எச்சரிக்கை', danger:'ஆபத்து', none:'எதிர்பார்க்கப்படவில்லை', none_sub:'இந்தக் காலத்தில் ஆபத்து நிலை இல்லை',
            in:'சுமார்', already:'கடந்துவிட்டது', already_sub:'உடனே செயல்படுங்கள்', eta:'எதிர்பார்ப்பு', below:'எச்சரிக்கை நிலைக்குக் கீழே இருக்கும்',
-           sensor_1:'நிலையம் 1', sensor_2:'நிலையம் 2', sensor_3:'நிலையம் 3', ai_status_rising_danger: 'நியூரல் நெட்வொர்க் வேகமாக உயரும் போக்கை கண்டறிகிறது. நீர் மட்டம் சுமார் <b>{hours} மணி நேரத்தில்</b> ({time}) ஆபத்து நிலையை எட்டும். உடனடி தயாரிப்பு பரிந்துரைக்கப்படுகிறது.',
-        ai_status_rising_safe: 'நியூரல் நெட்வொர்க் உயரும் போக்கை கண்டறிகிறது, ஆனால் நீர் மட்டம் {time} அளவில் <b>{peak}m</b> உச்சத்தை எட்டும், ஆபத்து நிலைக்குக் கீழே இருக்கும்.',
-        ai_status_falling: 'நியூரல் நெட்வொர்க் குறையும் போக்கை கண்டறிகிறது. நீர் மட்டம் குறைந்து வருகிறது, வெள்ள ஆபத்து தற்போது குறைவு.',
-        ai_status_stable: 'நீர் மட்டம் நிலையானது. அடுத்த {horizon} மணி நேரத்தில் குறிப்பிடத்தக்க உயர்வு எதிர்பார்க்கப்படவில்லை.' }
+           sensor_1:'நிலையம் 1', sensor_2:'நிலையம் 2', sensor_3:'நிலையம் 3',
+           ai_status_rising_danger: 'நியூரல் நெட்வொர்க் வேகமாக உயரும் போக்கை கண்டறிகிறது. நீர் மட்டம் சுமார் <b>{hours} மணி நேரத்தில்</b> ({time}) ஆபத்து நிலையை எட்டும். உடனடி தயாரிப்பு பரிந்துரைக்கப்படுகிறது.',
+           ai_status_rising_safe: 'நியூரல் நெட்வொர்க் உயரும் போக்கை கண்டறிகிறது, ஆனால் நீர் மட்டம் {time} அளவில் <b>{peak}m</b> உச்சத்தை எட்டும், ஆபத்து நிலைக்குக் கீழே இருக்கும்.',
+           ai_status_falling: 'நியூரல் நெட்வொர்க் குறையும் போக்கை கண்டறிகிறது. நீர் மட்டம் குறைந்து வருகிறது, வெள்ள ஆபத்து தற்போது குறைவு.',
+           ai_status_stable: 'நீர் மட்டம் நிலையானது. அடுத்த {horizon} மணி நேரத்தில் குறிப்பிடத்தக்க உயர்வு எதிர்பார்க்கப்படவில்லை.' }
     };
     let lang='en', horizon=12, chart, selectedStationId='S1';
     try{ selectedStationId = localStorage.getItem('myStation') || 'S1'; }catch(e){}
@@ -213,34 +207,60 @@
     // ============================================================
     // STATIONS — 3 fixed, each with its own thresholds
     // ============================================================
-        const STATIONS = [
-      { id:'S1', i18nKey:'sensor_1', lat:2.1550, lng:102.7700, warn:2.50, danger:3.00 },
-      { id:'S2', i18nKey:'sensor_2', lat:2.1450, lng:102.7600, warn:2.70, danger:3.20 },
-      { id:'S3', i18nKey:'sensor_3', lat:2.1350, lng:102.7500, warn:2.60, danger:3.10 }
+    const STATIONS = [
+      { id:'S1', i18nKey:'sensor_1', lat:2.1550, lng:102.7700, warn:2.50, danger:3.00, baseLevel:2.34, trend:0.12, rain:4.2 },
+      { id:'S2', i18nKey:'sensor_2', lat:2.1450, lng:102.7600, warn:2.70, danger:3.20, baseLevel:2.62, trend:0.18, rain:8.5 },
+      { id:'S3', i18nKey:'sensor_3', lat:2.1350, lng:102.7500, warn:2.60, danger:3.10, baseLevel:2.88, trend:0.22, rain:12.0 }
     ];
     function selectedStation(){ return STATIONS.find(s=>s.id===selectedStationId) || STATIONS[0]; }
 
     // ============================================================
-    // DEMO FORECAST GENERATOR — replace with GET /api/prediction?station=S1
+    // DAMPED TREND + RAINFALL/RUNOFF FORECAST MODEL
+    // Works for dummy readings now; swap reading source for live API later.
     // ============================================================
-    function getData(stationId, h){
-      const st = STATIONS.find(s=>s.id===stationId) || STATIONS[0];
-      // Force base to be a number (fallback to 2.0 if it's undefined)
-      const base = parseFloat(st.base) || 2.0; 
-      
-      const hist=[]; 
-      for(let i=-12;i<=0;i++) {
-        hist.push({t:i, v: +(base + 0.09*i).toFixed(2)});
+    function buildHistory(st, reading) {
+      const currentLevel = Number.isFinite(reading.level) ? reading.level : (st.baseLevel || 2.0);
+      const currentTrend = Number.isFinite(reading.trend) ? reading.trend : 0.08;
+      const rain = Number.isFinite(reading.rain) ? reading.rain : 4.2;
+
+      const hist = [];
+      let v = currentLevel;
+      for (let t = 0; t >= -12; t--) {
+        hist.unshift({ t, v: +Math.max(0, v).toFixed(2) });
+        const stepBackSlope = currentTrend * Math.pow(0.9, Math.abs(t));
+        v -= stepBackSlope;
       }
-      
-      const pred=[];
-      for(let i=1;i<=h;i++){
-        let v = i<=10 ? base + 1.1*Math.sin(i/10*Math.PI/2) : base + 1.1 - 0.12*(i-10);
-        // Ensure v is a valid number before saving
-        if (isNaN(v) || v === null) v = base; 
-        
-        pred.push({ t:i, v:+v.toFixed(2), err:+(0.05 + 0.02*i).toFixed(2) });
+      return { hist, currentLevel, currentTrend, rain };
+    }
+
+    function getData(stationId, h) {
+      const st = STATIONS.find(s => s.id === stationId) || STATIONS[0];
+      const liveReading = (window.latestStationData && window.latestStationData[st.id]) || {
+        level: st.baseLevel,
+        trend: st.trend,
+        rain: st.rain
+      };
+
+      const { hist, currentLevel, currentTrend, rain } = buildHistory(st, liveReading);
+
+      // Damped trend + lagged rainfall runoff parameters
+      const phi = 0.82;      // damping factor per hour
+      const alpha = 0.012;   // rainfall runoff gain
+      const beta = 0.22;     // rainfall impulse decay rate
+      const sigma0 = 0.05;   // base uncertainty (m)
+      const gamma = 0.025;   // horizon uncertainty growth (m)
+
+      const pred = [];
+      let prev = currentLevel;
+
+      for (let k = 1; k <= h; k++) {
+        const dampedTrend = currentTrend * Math.pow(phi, k);
+        const rainImpulse = alpha * rain * Math.exp(-beta * k);
+        prev = Math.max(0, prev + dampedTrend + rainImpulse);
+        const err = +(sigma0 + gamma * Math.sqrt(k)).toFixed(2);
+        pred.push({ t: k, v: +prev.toFixed(2), err });
       }
+
       return { hist, pred };
     }
 
@@ -256,10 +276,9 @@
     // ============================================================
     // LOAD CUSTOM NOTES FROM ADMIN
     // ============================================================
-        function loadCustomNotes() {
+    function loadCustomNotes() {
       try {
         const s = JSON.parse(localStorage.getItem('settings') || 'null') || {};
-        
         if (s.noteAccTitle) document.getElementById('acc-title-display').textContent = s.noteAccTitle;
         if (s.noteAccBody) document.getElementById('acc-body-display').textContent = s.noteAccBody;
         if (s.noteDisclaimer) document.getElementById('disc-display').textContent = s.noteDisclaimer;
@@ -269,28 +288,18 @@
     // ============================================================
     // RENDER
     // ============================================================
-        async function render() {
-      // 1. SHOW THE AI LOADER
+    async function render() {
       document.getElementById('ai-loader').classList.remove('hidden');
 
       const st = selectedStation();
       const WARN = st.warn, DANGER = st.danger;
-      
-      // Note: If you are using the async fetch API we discussed earlier, you would use:
-      // const d = await getData(st.id, horizon);
-      // Since your current getData is synchronous, this is fine:
-      const d = getData(st.id, horizon), p = d.pred;
+      const d = await getData(st.id, horizon), p = d.pred;
 
       document.getElementById('station-label').textContent = T(st.i18nKey);
 
-      // Dynamic AI Confidence (Drops slightly on 24h forecasts)
-      const conf = horizon === 6 ? 98 : horizon === 12 ? 94 : 88;
-      document.getElementById('k-ai-score').textContent = conf + '%';
-      document.getElementById('k-ai-bar').style.width = conf + '%';
-
       // Peak KPI
       const peak = p.length ? p.reduce((a,b)=>b.v>a.v?b:a) : {v:0,t:0};
-      if (isNaN(peak.v)) peak.v = 0; 
+      if (isNaN(peak.v)) peak.v = 0;
       const ps = status(peak.v, WARN, DANGER);
       document.getElementById('k-peak').innerHTML = peak.v.toFixed(2)+' <span class="text-xl font-normal text-gray-500 dark:text-gray-400">m</span>';
       const pe = document.getElementById('k-peak-status');
@@ -322,24 +331,20 @@
       let insightText = '';
 
       if (cross) {
-      // SCENARIO 1: Rising and will cross danger
         insightText = T('ai_status_rising_danger')
           .replace('{hours}', cross.t)
           .replace('{time}', clock(cross.t));
       } else if (isRising) {
-      // SCENARIO 2: Rising, but stays safe
         insightText = T('ai_status_rising_safe')
           .replace('{peak}', peakVal)
           .replace('{time}', clock(peak.t));
       } else if (p[p.length-1].v < p[0].v - 0.5) {
-      // SCENARIO 3: Dropping significantly
         insightText = T('ai_status_falling');
       } else {
-      // SCENARIO 4: Flat/Stable
         insightText = T('ai_status_stable')
           .replace('{horizon}', horizon);
       }
-      
+
       document.getElementById('ai-insight-text').innerHTML = insightText;
 
       // Chart Setup
@@ -351,7 +356,7 @@
       const lower    = all.map((t,i)=> i>=n ? +(p[i-n].v - p[i-n].err).toFixed(2) : null);
       const upper    = all.map((t,i)=> i>=n ? +(p[i-n].v + p[i-n].err).toFixed(2) : null);
       const flat = v => all.map(()=>v);
-      
+
       const cfg = {
         labels,
         datasets:[
@@ -364,11 +369,10 @@
         ]
       };
 
-      // 2. SIMULATE AI THINKING (800ms delay)
       setTimeout(() => {
-        if(chart){ 
-          chart.data = cfg; 
-          chart.update(); 
+        if(chart){
+          chart.data = cfg;
+          chart.update();
         } else {
           chart = new Chart(document.getElementById('chart'),{
             type:'line', data:cfg,
@@ -385,10 +389,9 @@
             }
           });
         }
-        
-        // 3. HIDE THE AI LOADER WHEN DONE
+
         document.getElementById('ai-loader').classList.add('hidden');
-      }, 800); 
+      }, 800);
     }
 
     // ============================================================
@@ -419,20 +422,19 @@
       b.onclick=()=>{ horizon=+b.dataset.h; paintHorizon(); render(); };
     });
 
-        function setLang(l) {
+    function setLang(l) {
       if (!i18n[l]) l = 'en';
       lang = l; document.documentElement.lang = l;
-      document.querySelectorAll('[data-i18n]').forEach(el => { 
-        const t = i18n[l][el.dataset.i18n]; 
-        if (t !== undefined) el.textContent = t; 
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const t = i18n[l][el.dataset.i18n];
+        if (t !== undefined) el.textContent = t;
       });
       document.title = i18n[l].page_title + ' · Muar';
       document.getElementById('lang-select').value = l;
       try { localStorage.setItem('lang', l); } catch (e) {}
       renderPicker();
       render();
-      
-      loadCustomNotes(); 
+      loadCustomNotes();
     }
     function setTheme(t){
       document.documentElement.classList.toggle('dark',t==='dark');
@@ -448,6 +450,6 @@
     setTheme(document.documentElement.classList.contains('dark') ? 'dark' : 'light');
     var saved = 'en'; try { saved = localStorage.getItem('lang') || 'en'; } catch (e) {}
     setLang(saved);
-    </script>
+  </script>
 </body>
 </html>
